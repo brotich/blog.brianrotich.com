@@ -1,0 +1,27 @@
+---
+layout: default
+---
+<article class="post">
+  <header class="post-header">
+    <p class="post-header__back"><a href="{{ '/' | relative_url }}">&larr; All posts</a></p>
+    <h1 class="post-title">{{ page.title | escape }}</h1>
+    <p class="post-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time>
+      {% if page.tags.size > 0 %}
+        <span aria-hidden="true">&middot;</span>
+        <span class="post-tags">{{ page.tags | join: ', ' | escape }}</span>
+      {% endif %}
+    </p>
+    {% if page.description %}
+      <p class="post-description">{{ page.description | escape }}</p>
+    {% endif %}
+  </header>
+
+  <div class="post-content">
+    {{ content }}
+  </div>
+
+  <footer class="post-footer">
+    <a href="{{ '/' | relative_url }}">&larr; Back to all posts</a>
+  </footer>
+</article>

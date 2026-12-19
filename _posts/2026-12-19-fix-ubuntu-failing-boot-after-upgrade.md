@@ -1,4 +1,13 @@
-# Fixing Ubuntu Boot After a Failed `do-release-upgrade`
+---
+layout: post
+title: Fixing Ubuntu Boot After a Failed do-release-upgrade
+date: 2026-12-19
+description: Recovering an Ubuntu system after a failed do-release-upgrade leaves it dropping to an emergency shell or an initramfs prompt.
+tags:
+  - ubuntu
+  - linux
+  - boot
+---
 
 ## Symptom → Cause Quick Reference
 

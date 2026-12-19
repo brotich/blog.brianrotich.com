@@ -1,0 +1,32 @@
+---
+layout: default
+---
+<section class="intro">
+  <h1>{{ site.title | escape }}</h1>
+  <p>{{ site.description | escape }}</p>
+</section>
+
+<section class="post-list" aria-labelledby="posts-heading">
+  <h2 id="posts-heading" class="section-heading">Posts</h2>
+
+  {% if site.posts.size > 0 %}
+    {% for post in site.posts %}
+      {% assign summary = post.description | default: post.excerpt | strip_html | normalize_whitespace | truncatewords: 30 %}
+      <article class="post-card">
+        <h3 class="post-card__title">
+          <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+        </h3>
+        <p class="post-card__meta">
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%B %-d, %Y' }}</time>
+          {% if post.tags.size > 0 %}
+            <span aria-hidden="true">&middot;</span>
+            <span class="post-card__tags">{{ post.tags | join: ', ' | escape }}</span>
+          {% endif %}
+        </p>
+        <p class="post-card__summary">{{ summary | escape }}</p>
+      </article>
+    {% endfor %}
+  {% else %}
+    <p>No posts yet.</p>
+  {% endif %}
+</section>

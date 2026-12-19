@@ -1,0 +1,30 @@
+title: Brian Rotich
+description: Runbooks and technical notes.
+url: https://blog.brianrotich.com
+baseurl: ""
+
+lang: en
+timezone: UTC
+
+markdown: kramdown
+highlighter: rouge
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-feed
+  - jekyll-sitemap
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      permalink: /runbooks/:year/:month/:title.html
